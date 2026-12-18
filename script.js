@@ -94,6 +94,122 @@ function EntryList({ entries }) {
   );
 }
 
+function displayUrl(href) {
+  return href.replace(/^mailto:/, "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+}
+
+// 中英混合標題拆成「中文」與「英文」兩段：以最後一個中日韓字元（含全形符號）後接的英文為英文標題
+function splitTitle(title) {
+  const match = title.match(/^(.*[\u3000-\u9fff\uff00-\uffef])\s*([A-Za-z].*)$/);
+  return match ? { zh: match[1].trim(), en: match[2].trim() } : { zh: title, en: "" };
+}
+
+function PrintSection({ title, children }) {
+  return (
+    <section className="pr-section">
+      <h2 className="pr-heading">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+// 列印專用的單頁履歷（傳統單欄模板），螢幕上隱藏，僅在列印／下載 PDF 時顯示
+function PrintResume({ resume }) {
+  const { profile, about, skills, projects, experience, education, links } = resume;
+  const emails = links.filter(
+    (link) => link.href && !link.placeholder && link.href.startsWith("mailto:")
+  );
+  const summary = [profile.introduction, about && about.description]
+    .filter(Boolean)
+    .join(" ");
+
+  return (
+    <div className="print-resume" aria-hidden="true">
+      <header className="pr-header">
+        <h1>{profile.name}</h1>
+        <p className="pr-title">{profile.title}</p>
+        <p className="pr-contact">
+          {[profile.location, ...emails.map((link) => displayUrl(link.href))]
+            .filter(Boolean)
+            .join("  |  ")}
+        </p>
+      </header>
+
+      {summary && (
+        <PrintSection title="個人摘要 Summary">
+          <p className="pr-text">{summary}</p>
+        </PrintSection>
+      )}
+
+      <PrintSection title="學歷 Education">
+        {education.map((entry) => (
+          <article className="pr-entry" key={`${entry.date}-${entry.title}`}>
+            <div className="pr-entry-head">
+              <h3>{entry.organization}｜{entry.title}</h3>
+              <span className="pr-date">{entry.date}</span>
+            </div>
+            {entry.description && <p className="pr-text">{entry.description}</p>}
+          </article>
+        ))}
+      </PrintSection>
+
+      <PrintSection title="技能 Skills">
+        <dl className="pr-skills">
+          {skills.map((group) => (
+            <div className="pr-skill-row" key={group.category}>
+              <dt>{group.category}</dt>
+              <dd>{group.items.join(" · ")}</dd>
+            </div>
+          ))}
+        </dl>
+      </PrintSection>
+
+      <PrintSection title="專案經驗 Projects">
+        {projects.map((project) => {
+          const title = splitTitle(project.title);
+          return (
+            <article className="pr-entry" key={project.title}>
+              <div className="pr-entry-head">
+                <h3>
+                  {title.zh}
+                  {title.en && <span className="pr-title-en">{title.en}</span>}
+                </h3>
+                {project.category && <span className="pr-date">{project.category}</span>}
+              </div>
+              {project.skills && project.skills.length > 0 && (
+                <p className="pr-meta">{project.skills.join(" · ")}</p>
+              )}
+              <ul className="pr-bullets">
+                {project.overview && <li>{project.overview}</li>}
+                {project.role && <li><strong>角色：</strong>{project.role}</li>}
+                {project.implementation && <li><strong>實作：</strong>{project.implementation}</li>}
+                {project.result && <li><strong>成果：</strong>{project.result}</li>}
+              </ul>
+            </article>
+          );
+        })}
+      </PrintSection>
+
+      {experience.length > 0 && (
+        <PrintSection title="工作經歷 Experience">
+          {experience.map((entry) => (
+            <article className="pr-entry" key={`${entry.date}-${entry.title}`}>
+              <div className="pr-entry-head">
+                <h3>{entry.organization}｜{entry.title}</h3>
+                <span className="pr-date">{entry.date}</span>
+              </div>
+              {entry.description && (
+                <ul className="pr-bullets"><li>{entry.description}</li></ul>
+              )}
+            </article>
+          ))}
+        </PrintSection>
+      )}
+
+    </div>
+  );
+}
+
 function App({ resume }) {
   const [isDarkMode, setIsDarkMode] = React.useState(true);
 
@@ -102,6 +218,7 @@ function App({ resume }) {
   }, [isDarkMode]);
 
   return (
+    <>
     <div className="page-shell">
       <header className="site-header">
         <a className="brand" href="#top" aria-label={`${resume.profile.name}首頁`}>
@@ -213,6 +330,8 @@ function App({ resume }) {
         <p>© {new Date().getFullYear()} {resume.profile.name}. 保留所有權利。</p>
       </footer>
     </div>
+    <PrintResume resume={resume} />
+    </>
   );
 }
 
@@ -221,7 +340,7 @@ function ResumeLoader() {
   const [error, setError] = React.useState(null);
 
   React.useEffect(() => {
-    fetch("./content.json")
+    fetch("./content.json", { cache: "no-cache" })
       .then((response) => {
         if (!response.ok) {
           throw new Error(`載入內容失敗（HTTP ${response.status}）`);

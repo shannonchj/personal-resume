@@ -948,9 +948,14 @@ li {
   }
 }
 
+
+.print-resume {
+  display: none;
+}
+
 @page {
   size: A4;
-  margin: 16mm;
+  margin: 12mm 14mm;
 }
 
 @media print {
@@ -958,81 +963,145 @@ li {
   :root[data-theme="dark"],
   :root[data-theme="light"] {
     color-scheme: light;
-    --page-background: #ffffff;
-    --text-primary: #111111;
-    --text-heading: #000000;
-    --text-secondary: #333333;
-    --color-muted: #555555;
-    --color-accent: #111111;
-    --accent-foreground: #ffffff;
-    --color-line: #cccccc;
-    --surface: #ffffff;
-    --surface-subtle: #ffffff;
-    --surface-chip: #f5f5f5;
-    --chip-border: #dddddd;
+    background: #ffffff;
   }
 
   html,
   body {
     min-width: 0;
-    color: #111111;
+    margin: 0;
+    color: #1a1a1a;
     background: #ffffff;
-    font-size: 10pt;
+    font-family: "DM Sans", "Noto Sans TC", sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .page-shell {
-    width: 100%;
-    margin: 0;
-    overflow: visible;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
-
-  .site-header,
-  .hero-actions,
-  .project-links,
-  .project-preview {
     display: none;
   }
 
-  .content {
-    width: 100%;
+  .print-resume {
+    display: block;
   }
 
-  .hero {
-    padding: 24px 0;
+  .print-resume :where(h1, h2, h3, p, ul, dl, dd) {
+    margin: 0;
   }
 
-  .section {
-    padding: 20px 0;
+  .pr-header {
+    padding-bottom: 6pt;
+    border-bottom: 1.5pt solid #1f3a5f;
+    text-align: center;
   }
 
-  .skill-groups,
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .pr-header h1 {
+    color: #1f3a5f;
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
   }
 
-  .skill-group,
-  .project-card,
-  .entry {
+  .pr-title {
+    margin-top: 2pt;
+    color: #333333;
+    font-size: 10.5pt;
+    font-weight: 500;
+  }
+
+  .pr-contact {
+    margin-top: 3pt;
+    color: #555555;
+    font-size: 8.5pt;
+    white-space: pre-wrap;
+  }
+
+  .pr-section {
+    margin-top: 11pt;
+    break-inside: auto;
+  }
+
+  .pr-heading {
+    margin-bottom: 6pt;
+    padding-bottom: 2pt;
+    border-bottom: 0.75pt solid #9aa9bb;
+    color: #1f3a5f;
+    font-size: 11pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    break-after: avoid;
+  }
+
+  .pr-text {
+    text-align: left;
+  }
+
+  .pr-skills {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 1.5pt 10pt;
+  }
+
+  .pr-skill-row {
+    display: contents;
+  }
+
+  .pr-skill-row dt {
+    font-weight: 600;
+  }
+
+  .pr-entry + .pr-entry {
+    margin-top: 6pt;
+  }
+
+  .pr-entry {
     break-inside: avoid;
   }
 
-  .project-card-content {
-    padding: 12px;
+  .pr-entry-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10pt;
   }
 
-  .project-card-content .entry-description {
-    min-height: 0;
+  .pr-entry-head h3 {
+    font-size: 10pt;
+    font-weight: 600;
+    line-height: 1.35;
   }
 
-  .site-footer {
-    display: none;
+  .pr-title-en {
+    display: block;
+    line-height: 1.2;
   }
 
-  a {
-    color: #111111;
+  .pr-date {
+    flex: none;
+    color: #555555;
+    font-size: 8.5pt;
+    font-style: italic;
+  }
+
+  .pr-meta {
+    color: #555555;
+    font-size: 8.5pt;
+  }
+
+  .pr-bullets {
+    margin-top: 2pt;
+    padding-left: 13pt;
+  }
+
+  .pr-bullets li + li {
+    margin-top: 1pt;
+  }
+
+  .pr-bullets strong {
+    font-weight: 600;
   }
 }
 
