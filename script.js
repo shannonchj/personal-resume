@@ -161,6 +161,18 @@ function PrintResume({ resume }) {
   const courses = courseEntries(resume.course);
   const experienceGroups = experience.filter(isGroupEntry);
   const datedExperience = experience.filter((entry) => !isGroupEntry(entry));
+  // 技能分組標記 section: "additional" 者（如語言、證照）移到「其他」段落
+  const techSkills = skills.filter((group) => group.section !== "additional");
+  const additionalRows = [
+    ...skills
+      .filter((group) => group.section === "additional")
+      .map((group) => ({ label: group.category, items: group.items })),
+    ...experienceGroups.map((group) => ({
+      label: categoryLabel(group.category),
+      items: group.items,
+      description: group.description,
+    })),
+  ];
   const emails = links.filter(
     (link) => link.href && !link.placeholder && link.href.startsWith("mailto:")
   );
@@ -171,13 +183,18 @@ function PrintResume({ resume }) {
   return (
     <div className="print-resume" aria-hidden="true">
       <header className="pr-header">
-        <h1>{profile.name}</h1>
-        <p className="pr-title">{profile.title}</p>
-        <p className="pr-contact">
-          {[profile.location, ...emails.map((link) => displayUrl(link.href))]
-            .filter(Boolean)
-            .join("  |  ")}
-        </p>
+        <div className="pr-header-main">
+          <h1>{profile.name}</h1>
+          <p className="pr-title">{profile.title}</p>
+          {profile.tags && profile.tags.length > 0 && (
+            <p className="pr-contact">{profile.tags.join(" · ")}</p>
+          )}
+        </div>
+        {emails.length > 0 && (
+          <p className="pr-contact pr-header-side">
+            {emails.map((link) => displayUrl(link.href)).join("  |  ")}
+          </p>
+        )}
       </header>
 
       {summary && (
@@ -186,7 +203,7 @@ function PrintResume({ resume }) {
         </PrintSection>
       )}
 
-      <PrintSection title="學歷 Education">
+      <PrintSection title={courses.length > 0 ? "學歷與培訓 Education & Training" : "學歷 Education"}>
         {education.map((entry) => (
           <article className="pr-entry" key={`${entry.date}-${entry.title}`}>
             <div className="pr-entry-head">
@@ -196,24 +213,23 @@ function PrintResume({ resume }) {
             {entry.description && <p className="pr-text">{entry.description}</p>}
           </article>
         ))}
-      </PrintSection>
-
-      {courses.length > 0 && (
-        <PrintSection title="課程與培訓 Training">
-          {courses.map((entry) => (
-            <div className="pr-entry pr-entry-compact" key={`${entry.date}-${entry.title}`}>
-              <div className="pr-entry-head">
-                <h3>{entry.title}</h3>
-                <span className="pr-date">{entry.date}</span>
+        {courses.length > 0 && (
+          <div className="pr-courses">
+            {courses.map((entry) => (
+              <div className="pr-entry pr-entry-compact" key={`${entry.date}-${entry.title}`}>
+                <div className="pr-entry-head">
+                  <h3>{entry.title}</h3>
+                  <span className="pr-date">{entry.date}</span>
+                </div>
               </div>
-            </div>
-          ))}
-        </PrintSection>
-      )}
+            ))}
+          </div>
+        )}
+      </PrintSection>
 
       <PrintSection title="技能 Skills">
         <dl className="pr-skills">
-          {skills.map((group) => (
+          {techSkills.map((group) => (
             <div className="pr-skill-row" key={group.category}>
               <dt>{group.category}</dt>
               <dd>{group.items.join(" · ")}</dd>
@@ -226,7 +242,7 @@ function PrintResume({ resume }) {
         {projects.map((project) => {
           const title = splitTitle(project.title);
           return (
-            <article className="pr-entry" key={project.title}>
+            <article className="pr-entry pr-project" key={project.title}>
               <div className="pr-entry-head">
                 <h3>
                   {title.zh}
@@ -248,7 +264,7 @@ function PrintResume({ resume }) {
         })}
       </PrintSection>
 
-      {experience.length > 0 && (
+      {datedExperience.length > 0 && (
         <PrintSection title="經歷 Experience">
           {datedExperience.map((entry) => (
             <article className="pr-entry" key={`${entry.date}-${entry.title}`}>
@@ -261,15 +277,22 @@ function PrintResume({ resume }) {
               )}
             </article>
           ))}
-          {experienceGroups.map((group) => (
-            <article className="pr-entry pr-group" key={group.category}>
-              <h3 className="pr-group-title">{categoryLabel(group.category)}</h3>
-              <div>
-                <p>{group.items.join(" · ")}</p>
-                {group.description && <p className="pr-text pr-group-text">{group.description}</p>}
+        </PrintSection>
+      )}
+
+      {additionalRows.length > 0 && (
+        <PrintSection title="其他 Additional">
+          <dl className="pr-skills">
+            {additionalRows.map((row) => (
+              <div className="pr-skill-row" key={row.label}>
+                <dt>{row.label}</dt>
+                <dd>
+                  {row.items.join(" · ")}
+                  {row.description && <p className="pr-text pr-group-text">{row.description}</p>}
+                </dd>
               </div>
-            </article>
-          ))}
+            ))}
+          </dl>
         </PrintSection>
       )}
 

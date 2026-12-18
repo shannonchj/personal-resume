@@ -1014,9 +1014,17 @@ li {
   }
 
   .pr-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12pt;
     padding-bottom: 6pt;
     border-bottom: 1.5pt solid #1f3a5f;
-    text-align: center;
+  }
+
+  .pr-header-side {
+    flex: none;
+    text-align: right;
   }
 
   .pr-header h1 {
@@ -1083,19 +1091,19 @@ li {
     break-inside: avoid;
   }
 
-  .pr-group {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    column-gap: 10pt;
+  .pr-courses {
+    margin-top: 11pt;
   }
 
-  .pr-group-title {
-    font-size: 9.5pt;
-    font-weight: 600;
+  .pr-project + .pr-project {
+    margin-top: 12pt;
   }
 
   .pr-group-text {
-    margin-top: 2pt;
+    margin-top: 1.5pt;
+    color: #666666;
+    font-size: 8.5pt;
+    line-height: 1.4;
   }
 
   .pr-entry + .pr-entry-compact {
