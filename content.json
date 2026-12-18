@@ -61,7 +61,7 @@
       "items": [
         "AI 工作流自動化",
         "AI 代理協作",
-        "n8n",
+        "claude code",
         "GitHub Copilot",
         "ChatGPT"
       ]
@@ -82,8 +82,22 @@
         "Windows / MacOS",
         "Docker",
         "GitHub Actions",
-        "Networking Fundamentals",
-        "Server Deployment"
+        "Networking Fundamentals"
+      ]
+    },
+    {
+      "category": "英語能力(持續精進中)",
+      "items": [
+        "多益 620",
+        "劍橋領思Linguaskill  B1"
+      ]
+    },
+    {
+      "category": "其他",
+      "items": [
+        "普通小型車駕照",
+        "普通重型機車駕照",
+        "圍棋業餘五段"
       ]
     }
   ],
@@ -118,7 +132,7 @@
         "Docker"
       ],
       "overview": "為解決外送平台抽成過高與團體訂餐統計繁瑣的痛點，設計並推動「店內價、不抽成」的非營利平台。透過團體預訂與階梯優惠，協助店家降低成本、消費者享有更實惠餐點。整體模式採開源維運，結合學員實作與在地推廣，打造可持續且具公益性的餐飲解決方案。",
-      "role": "後端開發成員 | API開發 資料庫設計 系統設計",
+      "role": "後端開發成員 | API開發 資料庫設計 系統整合",
       "preview": "portfolio",
       "links": [
         {
@@ -128,12 +142,49 @@
       ]
     }
   ],
-  "experience": [],
+  "experience": [
+    {
+      "category": "club",
+      "items": [
+        "經濟系桌球隊",
+        "中正軟式棒球社團",
+        "學校資安社團",
+        "紫荊圍棋社"
+      ],
+      "description": "在二年級時擔任經濟系桌球隊的隊長，在擔任隊長的期間有帶領一起參與北經盃比賽以及辦理OB賽。"
+    },
+    {
+      "category": "competition",
+      "items": [
+        "學校程式競賽銅獎",
+        "學校資安競賽第二名"
+      ]
+    }
+  ],
   "education": [
     {
       "date": "2021 — 2026",
       "title": "經濟學系 / 資訊工程學系・學士",
       "organization": "國立中正大學"
+    },
+    {
+      "date": "2018 — 2021",
+      "title": "數學專班",
+      "organization": "台北市立和平高中"
+    }
+  ],
+  "course": [
+    {
+      "name": "Coding365數位創新學院",
+      "date": "2021.07"
+    },
+    {
+      "name": "半導體設備工程師培訓班 (前瞻產業人才培力營 × 台灣美光)",
+      "date": "2026.03"
+    },
+    {
+      "name": "AI新秀計畫 - AI健康科技與智慧製造應用班",
+      "date": "2026.10"
     }
   ]
 }

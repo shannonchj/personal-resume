@@ -407,6 +407,10 @@ li {
   line-height: 1.8;
 }
 
+.entry-content > .entry-bullets:first-child {
+  margin-top: 0;
+}
+
 .entry-bullets {
   margin: 9px 0 0;
   padding-left: 17px;
@@ -999,7 +1003,7 @@ li {
 
   .pr-header h1 {
     color: #1f3a5f;
-    font-size: 20pt;
+    font-size: 16pt;
     font-weight: 700;
     letter-spacing: 0.02em;
     line-height: 1.2;
@@ -1059,6 +1063,25 @@ li {
 
   .pr-entry {
     break-inside: avoid;
+  }
+
+  .pr-group {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 10pt;
+  }
+
+  .pr-group-title {
+    font-size: 9.5pt;
+    font-weight: 600;
+  }
+
+  .pr-group-text {
+    margin-top: 2pt;
+  }
+
+  .pr-entry + .pr-entry-compact {
+    margin-top: 1.5pt;
   }
 
   .pr-entry-head {
