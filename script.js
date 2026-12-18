@@ -116,9 +116,9 @@ function ExperienceList({ entries }) {
     <>
       {dated.length > 0 && <EntryList entries={dated} />}
       {groups.length > 0 && (
-        <div className="entry-list">
+        <div className="entry-list experience-groups">
           {groups.map((group) => (
-            <article className="entry" key={group.category}>
+            <article className="entry experience-group" key={group.category}>
               <div className="entry-date">{categoryLabel(group.category)}</div>
               <div className="entry-content">
                 <ul className="entry-bullets">
@@ -237,12 +237,12 @@ function PrintResume({ resume }) {
               {project.skills && project.skills.length > 0 && (
                 <p className="pr-meta">{project.skills.join(" · ")}</p>
               )}
-              <ul className="pr-bullets">
-                {project.overview && <li>{project.overview}</li>}
-                {project.role && <li><strong>角色：</strong>{project.role}</li>}
-                {project.implementation && <li><strong>實作：</strong>{project.implementation}</li>}
-                {project.result && <li><strong>成果：</strong>{project.result}</li>}
-              </ul>
+              <div className="pr-details">
+                {project.overview && <p>{project.overview}</p>}
+                {project.role && <p><strong>角色：</strong>{project.role}</p>}
+                {project.implementation && <p><strong>實作：</strong>{project.implementation}</p>}
+                {project.result && <p><strong>成果：</strong>{project.result}</p>}
+              </div>
             </article>
           );
         })}
