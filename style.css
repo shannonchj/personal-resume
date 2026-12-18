@@ -407,6 +407,28 @@ li {
   line-height: 1.8;
 }
 
+.experience-group {
+  grid-template-columns: 64px 1fr;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+}
+
+.experience-group .entry-date {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.experience-groups {
+  gap: 12px;
+}
+
+.entry-content > .entry-bullets:first-child {
+  margin-top: 0;
+}
+
 .entry-bullets {
   margin: 9px 0 0;
   padding-left: 17px;
@@ -992,14 +1014,22 @@ li {
   }
 
   .pr-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12pt;
     padding-bottom: 6pt;
     border-bottom: 1.5pt solid #1f3a5f;
-    text-align: center;
+  }
+
+  .pr-header-side {
+    flex: none;
+    text-align: right;
   }
 
   .pr-header h1 {
     color: #1f3a5f;
-    font-size: 20pt;
+    font-size: 16pt;
     font-weight: 700;
     letter-spacing: 0.02em;
     line-height: 1.2;
@@ -1061,6 +1091,25 @@ li {
     break-inside: avoid;
   }
 
+  .pr-courses {
+    margin-top: 11pt;
+  }
+
+  .pr-project + .pr-project {
+    margin-top: 12pt;
+  }
+
+  .pr-group-text {
+    margin-top: 1.5pt;
+    color: #666666;
+    font-size: 8.5pt;
+    line-height: 1.4;
+  }
+
+  .pr-entry + .pr-entry-compact {
+    margin-top: 1.5pt;
+  }
+
   .pr-entry-head {
     display: flex;
     align-items: baseline;
@@ -1098,6 +1147,18 @@ li {
 
   .pr-bullets li + li {
     margin-top: 1pt;
+  }
+
+  .pr-details {
+    margin-top: 3pt;
+  }
+
+  .pr-details p + p {
+    margin-top: 2pt;
+  }
+
+  .pr-details strong {
+    font-weight: 600;
   }
 
   .pr-bullets strong {

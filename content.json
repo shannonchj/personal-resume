@@ -3,7 +3,7 @@
     "name": "陳宣儒 Shannon",
     "title": "Computer Science Student / Aspiring Software Engineer",
     "location": "台灣・台北",
-    "introduction": "經濟與資訊工程雙學士，專注於分散式系統、資料庫架構與後端 API 開發。具備建立高可用性關聯式資料庫（PostgreSQL/MySQL）及端到端 ETL 資料管線的實務專案經驗。",
+    "introduction": "經濟與資訊工程雙學士，專注於分散式系統、資料庫架構與後端 API 開發。具備建立關聯式資料庫及端到端 ETL 資料管線的實務專案經驗。",
     "tags": [
       "AI & Machine Learning",
       "Backend Development",
@@ -11,7 +11,7 @@
     ]
   },
   "about": {
-    "description": "熱衷於將複雜資料轉換為高價值產出，具備跨領域溝通與快速落地解決方案的能力。期許成為兼具後端工程深度與商業敏銳度的 FDE 或資料工程師，深入業務前線快速交付高可用、可擴展的資料與系統解決方案，為企業創造可量化的業務價值"
+    "description": "熱衷於將複雜資料轉換為高價值產出，具備跨領域溝通與快速落地解決方案的能力。期許成為兼具後端工程深度與商業敏銳度的 FDE 或資料工程師，深入業務前線快速交付高可用、可擴展的資料與系統解決方案，為企業創造可量化的業務價值。"
   },
   "links": [
     {
@@ -61,7 +61,7 @@
       "items": [
         "AI 工作流自動化",
         "AI 代理協作",
-        "n8n",
+        "claude code",
         "GitHub Copilot",
         "ChatGPT"
       ]
@@ -82,8 +82,24 @@
         "Windows / MacOS",
         "Docker",
         "GitHub Actions",
-        "Networking Fundamentals",
-        "Server Deployment"
+        "Networking Fundamentals"
+      ]
+    },
+    {
+      "category": "英語能力(持續精進中)",
+      "section": "additional",
+      "items": [
+        "多益 620",
+        "劍橋領思Linguaskill  B1"
+      ]
+    },
+    {
+      "category": "其他",
+      "section": "additional",
+      "items": [
+        "普通小型車駕照",
+        "普通重型機車駕照",
+        "圍棋業餘五段"
       ]
     }
   ],
@@ -97,7 +113,7 @@
         "EEG",
         "SVM"
       ],
-      "overview": "探討EEG情緒辨識的時間選擇性問題，在利用10秒局部試驗切片降低特徵冗餘的同時媲美甚至超越全時段分類準確度，並透過跨受試者實驗評估不同時間窗口與特徵組合的分類效能",
+      "overview": "探討EEG情緒辨識的時間選擇性問題，在利用10秒局部試驗切片降低特徵冗餘的同時媲美甚至超越全時段分類準確度，並透過跨受試者實驗評估不同時間窗口與特徵組合的分類效能。",
       "role": "核心研究成員 | 負責訊號前處理pipeline、特徵提取、時序分段實作、模型訓練與交叉驗證",
       "preview": "notes",
       "links": [
@@ -118,7 +134,7 @@
         "Docker"
       ],
       "overview": "為解決外送平台抽成過高與團體訂餐統計繁瑣的痛點，設計並推動「店內價、不抽成」的非營利平台。透過團體預訂與階梯優惠，協助店家降低成本、消費者享有更實惠餐點。整體模式採開源維運，結合學員實作與在地推廣，打造可持續且具公益性的餐飲解決方案。",
-      "role": "後端開發成員 | API開發 資料庫設計 系統設計",
+      "role": "後端開發成員 | API開發 資料庫設計 系統整合",
       "preview": "portfolio",
       "links": [
         {
@@ -128,12 +144,49 @@
       ]
     }
   ],
-  "experience": [],
+  "experience": [
+    {
+      "category": "club",
+      "items": [
+        "經濟系桌球隊",
+        "中正軟式棒球社團",
+        "學校資安社團",
+        "紫荊圍棋社"
+      ],
+      "description": "在二年級時擔任經濟系桌球隊的隊長，在擔任隊長的期間有帶領一起參與北經盃比賽以及辦理OB賽。"
+    },
+    {
+      "category": "competition",
+      "items": [
+        "學校程式競賽銅獎",
+        "學校資安競賽第二名"
+      ]
+    }
+  ],
   "education": [
     {
       "date": "2021 — 2026",
       "title": "經濟學系 / 資訊工程學系・學士",
       "organization": "國立中正大學"
+    },
+    {
+      "date": "2018 — 2021",
+      "title": "數學專班",
+      "organization": "台北市立和平高中"
+    }
+  ],
+  "course": [
+    {
+      "name": "Coding365數位創新學院",
+      "date": "2021.07"
+    },
+    {
+      "name": "半導體設備工程師培訓班 (前瞻產業人才培力營 × 台灣美光)",
+      "date": "2026.03"
+    },
+    {
+      "name": "AI新秀計畫 - AI健康科技與智慧製造應用班",
+      "date": "2026.10"
     }
   ]
 }
