@@ -26,49 +26,62 @@ function ProjectPreview({ type }) {
   );
 }
 
+// content.json 的 status 對應顯示文字與樣式；未填或未定義的狀態不顯示標籤
+const PROJECT_STATUS = {
+  completed: { label: "已完成", modifier: "completed" },
+  in_progress: { label: "進行中", modifier: "in-progress" },
+};
+
 function ProjectList({ projects }) {
   return (
     <div className="project-grid">
-      {projects.map((project) => (
-        <article className="project-card" key={project.title}>
-          <ProjectPreview type={project.preview || "portfolio"} />
-          <div className="project-card-content">
-            <h3>{project.title}</h3>
-            {project.category && <p className="entry-meta">{project.category}</p>}
-            {project.overview && (
-              <p className="entry-description">{project.overview}</p>
-            )}
-            {project.skills && project.skills.length > 0 && (
-              <ul className="skill-list project-skills">
-                {project.skills.map((skill) => <li key={skill}>{skill}</li>)}
-              </ul>
-            )}
-            {(project.role || project.implementation || project.result) && (
-              <div className="project-details">
-                {project.role && <p><strong>我的角色：</strong>{project.role}</p>}
-                {project.implementation && (
-                  <p><strong>實作：</strong>{project.implementation}</p>
-                )}
-                {project.result && <p><strong>成果：</strong>{project.result}</p>}
-              </div>
-            )}
-            {project.links && project.links.length > 0 && (
-              <div className="project-links" aria-label={`${project.title} 專案連結`}>
-                {project.links.map((link) => (
-                  <a
-                    href={link.href}
-                    key={link.label}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {link.label} ↗
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-        </article>
-      ))}
+      {projects.map((project) => {
+        const status = PROJECT_STATUS[project.status];
+        return (
+          <article
+            className={`project-card${status ? ` project-card-${status.modifier}` : ""}`}
+            key={project.title}
+          >
+            <ProjectPreview type={project.preview || "portfolio"} />
+            <div className="project-card-content">
+              {status && <p className="project-status">{status.label}</p>}
+              <h3>{project.title}</h3>
+              {project.category && <p className="entry-meta">{project.category}</p>}
+              {project.overview && (
+                <p className="entry-description">{project.overview}</p>
+              )}
+              {project.skills && project.skills.length > 0 && (
+                <ul className="skill-list project-skills">
+                  {project.skills.map((skill) => <li key={skill}>{skill}</li>)}
+                </ul>
+              )}
+              {(project.role || project.implementation || project.result) && (
+                <div className="project-details">
+                  {project.role && <p><strong>我的角色：</strong>{project.role}</p>}
+                  {project.implementation && (
+                    <p><strong>實作：</strong>{project.implementation}</p>
+                  )}
+                  {project.result && <p><strong>成果：</strong>{project.result}</p>}
+                </div>
+              )}
+              {project.links && project.links.length > 0 && (
+                <div className="project-links" aria-label={`${project.title} 專案連結`}>
+                  {project.links.map((link) => (
+                    <a
+                      href={link.href}
+                      key={link.label}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {link.label} ↗
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        );
+      })}
     </div>
   );
 }
@@ -157,7 +170,7 @@ function PrintSection({ title, children }) {
 
 // 列印專用的單頁履歷（傳統單欄模板），螢幕上隱藏，僅在列印／下載 PDF 時顯示
 function PrintResume({ resume }) {
-  const { profile, about, skills, projects, experience, education, links } = resume;
+  const { profile, skills, projects, experience, education, links } = resume;
   const courses = courseEntries(resume.course);
   const experienceGroups = experience.filter(isGroupEntry);
   const datedExperience = experience.filter((entry) => !isGroupEntry(entry));
@@ -176,9 +189,8 @@ function PrintResume({ resume }) {
   const emails = links.filter(
     (link) => link.href && !link.placeholder && link.href.startsWith("mailto:")
   );
-  const summary = [profile.introduction, about && about.description]
-    .filter(Boolean)
-    .join(" ");
+  // 列印版摘要只取 introduction，以維持單頁；about 僅顯示於網頁
+  const summary = profile.introduction;
 
   return (
     <div className="print-resume" aria-hidden="true">
@@ -241,11 +253,13 @@ function PrintResume({ resume }) {
       <PrintSection title="專案經驗 Projects">
         {projects.map((project) => {
           const title = splitTitle(project.title);
+          const status = PROJECT_STATUS[project.status];
           return (
             <article className="pr-entry pr-project" key={project.title}>
               <div className="pr-entry-head">
                 <h3>
                   {title.zh}
+                  {status && <span className="pr-status">{status.label}</span>}
                   {title.en && <span className="pr-title-en">{title.en}</span>}
                 </h3>
                 {project.category && <span className="pr-date">{project.category}</span>}

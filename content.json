@@ -76,7 +76,7 @@
       ]
     },
     {
-      "category": "雲端部屬與基礎設施",
+      "category": "雲端部署與基礎設施",
       "items": [
         "Linux",
         "Windows / MacOS",
@@ -106,6 +106,7 @@
   "projects": [
     {
       "title": "基於時間選擇性的腦波特徵擷取於情緒識別之研究 Time-selective EEG feature extraction for emotion recognition",
+      "status": "completed",
       "category": "Research Project",
       "skills": [
         "Python",
@@ -125,6 +126,7 @@
     },
     {
       "title": "來點送 Call Deliver",
+      "status": "in_progress",
       "category": "Software Development",
       "skills": [
         "Python",
@@ -136,12 +138,23 @@
       "overview": "為解決外送平台抽成過高與團體訂餐統計繁瑣的痛點，設計並推動「店內價、不抽成」的非營利平台。透過團體預訂與階梯優惠，協助店家降低成本、消費者享有更實惠餐點。整體模式採開源維運，結合學員實作與在地推廣，打造可持續且具公益性的餐飲解決方案。",
       "role": "後端開發成員 | API開發 資料庫設計 系統整合",
       "preview": "portfolio",
-      "links": [
-        {
-          "label": "GitHub 待補",
-          "href": ""
-        }
-      ]
+      "links": []
+    },
+    {
+      "title": "EHS單點上背軀幹傾角離線黑盒子",
+      "status": "in_progress",
+      "category": "IoT & Data Engineering",
+      "skills": [
+        "Python",
+        "IMU",
+        "Signal Processing",
+        "Data Pipeline",
+        "Movella DOT SDK"
+      ],
+      "overview": "以 1 顆 Movella DOT 固定於上背胸椎（T1–T4），透過重力向量解算勞工軀幹傾角與持續維持時間。純離線黑盒子模式免除現場無線干擾，支援雇主落實勞動部人因性危害預防計畫與工位工程改善。",
+      "role": "核心開發成員 | 負責 IMU 離線資料匯出與解析、軀幹傾角解算、姿勢維持時間統計與系統整合",
+      "preview": "portfolio",
+      "links": []
     }
   ],
   "experience": [

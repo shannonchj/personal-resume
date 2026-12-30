@@ -30,6 +30,8 @@
   --preview-accent: #78b9ff;
   --preview-card: #19334f;
   --preview-card-border: #2a4765;
+  --status-completed: #5fd3a1;
+  --status-in-progress: #f5b85c;
 }
 
 :root[data-theme="light"] {
@@ -56,6 +58,8 @@
   --preview-accent: #6a9fd3;
   --preview-card: #e6eff8;
   --preview-card-border: #d3e1ef;
+  --status-completed: #1b6e46;
+  --status-in-progress: #8a4b00;
 }
 
 * {
@@ -504,10 +508,25 @@ li {
   transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 
+.project-card-completed {
+  --status-color: var(--status-completed);
+  border-top: 3px solid var(--status-color);
+}
+
+.project-card-in-progress {
+  --status-color: var(--status-in-progress);
+  border-top: 3px solid var(--status-color);
+}
+
 .project-card:hover {
   transform: translateY(-3px);
   border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-line));
   box-shadow: 0 14px 34px rgb(0 8 20 / 20%);
+}
+
+.project-card-completed:hover,
+.project-card-in-progress:hover {
+  border-top-color: var(--status-color);
 }
 
 .project-preview {
@@ -619,6 +638,19 @@ li {
 
 .project-card-content {
   padding: 17px;
+}
+
+.project-status {
+  width: fit-content;
+  margin: 0 0 9px;
+  padding: 2px 9px;
+  color: var(--status-color);
+  background: color-mix(in srgb, var(--status-color) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--status-color) 45%, transparent);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
 }
 
 .project-card-content .entry-date {
@@ -1050,12 +1082,12 @@ li {
   }
 
   .pr-section {
-    margin-top: 11pt;
+    margin-top: 8pt;
     break-inside: auto;
   }
 
   .pr-heading {
-    margin-bottom: 6pt;
+    margin-bottom: 4pt;
     padding-bottom: 2pt;
     border-bottom: 0.75pt solid #9aa9bb;
     color: #1f3a5f;
@@ -1092,11 +1124,11 @@ li {
   }
 
   .pr-courses {
-    margin-top: 11pt;
+    margin-top: 6pt;
   }
 
   .pr-project + .pr-project {
-    margin-top: 12pt;
+    margin-top: 8pt;
   }
 
   .pr-group-text {
@@ -1121,6 +1153,19 @@ li {
     font-size: 10pt;
     font-weight: 600;
     line-height: 1.35;
+  }
+
+  .pr-status {
+    display: inline-block;
+    margin-left: 5pt;
+    padding: 0 3.5pt;
+    color: #555555;
+    border: 0.5pt solid #9aa9bb;
+    border-radius: 2pt;
+    font-size: 7.5pt;
+    font-weight: 500;
+    line-height: 1.4;
+    vertical-align: 1pt;
   }
 
   .pr-title-en {
